@@ -11,7 +11,7 @@ AI agents start every new session with **zero project knowledge** — module bou
 
 ## Solution
 
-A **structured documentation convention** + two skills. Agents self-orient by reading project docs on entry.
+A **structured documentation convention** + focused skills. Agents self-orient by reading project docs on entry.
 
 ### The convention
 
@@ -23,6 +23,7 @@ project-root/
     ├── architecture.md                # Module boundaries and data flow
     ├── features.md                    # Feature status
     ├── progress.md                    # Current state and next up
+    ├── changes/                       # Lightweight archive for significant completed changes
     └── subsystems/                    # Composite projects only
         ├── backend.md
         └── frontend.md
@@ -60,6 +61,12 @@ No guessing. No evidence? Write Unknown.
 
 **What:** Incrementally updates only the documents actually affected. Bug fixes, style tweaks, and internal refactors need no update.
 
+### archiving-change-context
+
+**When:** After significant implementation work completes and future agents need to know what changed, why, behavior before/after, decisions, verification, and follow-ups.
+
+**What:** Creates a lightweight factual archive under `docs/project-context/changes/`. It does not update current project context docs by default; it reports refresh suggestions and recommends `refreshing-project-context` when the current map may be stale.
+
 ## Installation
 
 ### Claude Code
@@ -67,6 +74,7 @@ No guessing. No evidence? Write Unknown.
 ```bash
 cp -r initializing-project-context ~/.claude/skills/
 cp -r refreshing-project-context ~/.claude/skills/
+cp -r archiving-change-context ~/.claude/skills/
 ```
 
 ### Codex CLI
@@ -74,6 +82,7 @@ cp -r refreshing-project-context ~/.claude/skills/
 ```bash
 cp -r initializing-project-context ~/.codex/skills/
 cp -r refreshing-project-context ~/.codex/skills/
+cp -r archiving-change-context ~/.codex/skills/
 ```
 
 ### OpenCode
@@ -81,6 +90,7 @@ cp -r refreshing-project-context ~/.codex/skills/
 ```bash
 cp -r initializing-project-context ~/.config/opencode/skills/
 cp -r refreshing-project-context ~/.config/opencode/skills/
+cp -r archiving-change-context ~/.config/opencode/skills/
 ```
 
 ### Other SKILL.md-compatible tools
@@ -95,6 +105,9 @@ Drop the directories into the tool's skills path.
 
 # Major feature completed
 > refresh project context
+
+# Significant completed change needs historical context
+> archive change context
 
 # Docs contradict code
 > refresh project context
