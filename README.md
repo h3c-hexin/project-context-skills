@@ -1,6 +1,8 @@
-# Project Context Skills
+# Project Context Skills Bundle
 
 Give AI coding agents persistent, accurate project context across sessions and tools.
+
+This is a skills-only bundle: no CLI, no state machine, no required workflow engine.
 
 ## Problem
 
@@ -11,7 +13,9 @@ AI agents start every new session with **zero project knowledge** — module bou
 
 ## Solution
 
-A **structured documentation convention** + focused skills. Agents self-orient by reading project docs on entry.
+A **structured documentation convention** + focused skills bundle. Agents self-orient by reading project docs on entry.
+
+Bundle metadata lives in [`manifest.json`](manifest.json).
 
 ### The convention
 

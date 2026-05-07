@@ -1,0 +1,10 @@
+{
+  "name": "project-context",
+  "description": "Persistent project context and lightweight change archive skills for AI coding agents.",
+  "type": "skills-bundle",
+  "skills": [
+    "initializing-project-context",
+    "refreshing-project-context",
+    "archiving-change-context"
+  ]
+}
